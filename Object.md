@@ -1,5 +1,4 @@
 
-
 <a id="wiki-objectmixin">
 ## Object.mixin
 
@@ -74,3 +73,5 @@ Object.fallback(base:Object/Function, extend:Object, override:Boolean = false):b
 
 Object.polyfill は、最新のブラウザで利用できる機能を **違和感なく利用できるようにする** ために使い、  
 Object.fallback は、最新のブラウザで利用できる機能を **一部だけでも利用できるようにする** ために使います。
+
+通常利用に耐えられるレベルで補完(エミュレート)できてるいる場合に、Object.polyfill を使い、条件つきながらなんとか使えるレベルでエミュレートしている場合は Object.fallbak を使います。
