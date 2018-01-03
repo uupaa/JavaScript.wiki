@@ -1,4 +1,4 @@
-[Home](JavaScript)
+[Home](Home)
 
 - [ES Modules](ES-Modules)
   - [Syntax](ES-Modules-Syntax)
