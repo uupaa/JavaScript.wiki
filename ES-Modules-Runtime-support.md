@@ -1,5 +1,3 @@
-# Runtime support
-
 ES Modules は ECMAScript の範囲内で振る舞いを定義しています。
 
 モジュールとは何であり、どうやって解釈されるべきか… といった重要な部分は ES Modules で標準化されましたが、
