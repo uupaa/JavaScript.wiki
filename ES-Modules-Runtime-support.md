@@ -46,8 +46,8 @@ ES Modules をサポートするブラウザは `type="module"` 属性が設定�
 また、ES Modules では `<script type="modue">` が利用できない古いブラウザにむけたフォールバックの仕組みが用意されています。それが **nomodule** です。
 
 ```html
-<script type="module" src="main-esm.js"></script>
-<script nomodule src="bundle-es6.js"></script>
+<script type="module" src="main.js"></script>
+<script nomodule src="bundle.js"></script>
 <script nomodule> inline script </script>
 ```
 
