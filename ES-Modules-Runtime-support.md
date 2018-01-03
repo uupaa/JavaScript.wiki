@@ -70,7 +70,7 @@ ES Modules をサポートするブラウザは `type="module"` 属性が設定�
 | Firefox            | 55            | [55](https://bugzilla.mozilla.org/show_bug.cgi?id=1330900) |     |
 | Edge               | 16            | [16 (Fall Creators Update)](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/10525830/) |     |
 
-読み込むモジュールのリストが明らかな場合は、プリロードさせる仕組みが欲しくなります。
+読み込むモジュールが明らかな場合は、プリロードする仕組みが欲しくなります。
 それが `<link rel="modulepreload" href="module.js">` です。
 
 `<link rel="modulepreload" href="module.js" onload="onloaded()">` とすると、module.js 読み込み後に onloaded() がコールバックされます。
@@ -80,7 +80,7 @@ ES Modules をサポートするブラウザは `type="module"` 属性が設定�
 実用上の課題が残っているブラウザも存在します。
 
 - Firefox
-    - Firefox では [`<script type="module" async>` が利用できません](https://bugzilla.mozilla.org/show_bug.cgi?id=1361369)
+    - Firefox では [`<script type="module" async>` を利用できません](https://bugzilla.mozilla.org/show_bug.cgi?id=1361369)
 - Edge
     - Edge 16 には[同じモジュールを複数回実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865922/)。この不具合は Edge 17 で解消される見込みです
     - Edge 16 には[MimeTypeを無視して実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865977/)
