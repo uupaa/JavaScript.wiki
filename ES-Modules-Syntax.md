@@ -2,7 +2,7 @@
 
 - `import ...` は、コードの末尾に書かれていてもコードの先頭にかかれている物として解釈されます。これは JavaScript における hoisting(巻き上げ) に近い動作です。
 - `export ...` は、ファイルのどこでも記述することができます。ただし最上位ブロックに記述する必要があります。
-- `export let num = 123` を `import { num } from ...` で読み込むと、変数 `num` は読み込み専用になります。[ES Modules Readonly view](ES-Modules-Readonly-view)
+- `export let num = 123` を `import { num } from ...` で読み込むと、変数 `num` は読み込み専用になります。
 - `import ...` と `export ...` は最上位ブロックに記述する必要があります。条件文の中や、ブロックスコープの中には記述できません。
 
     ```js
