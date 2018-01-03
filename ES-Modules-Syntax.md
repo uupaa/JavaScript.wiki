@@ -1,5 +1,3 @@
-# ES Modules syntax
-
 このエントリでは、ES Modules の Syntax について説明します。
 
 - `import ...` は、コードの末尾に書かれていてもコードの先頭にかかれている物として解釈されます。これは JavaScript における hoisting(巻き上げ) に近い動作です。
