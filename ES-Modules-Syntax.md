@@ -21,7 +21,7 @@ export にも **named export** と **default export** が存在します。
 
 名前を指定せず1つだけキーワードを export するのが **default export** です。  
 復数のキーワードを名前付きで export するのが **named export** です。これらの混在も可能です。
-キーワードを export せず副作用のみを期待するモジュールも記述できます([Re-exporting](#Re-exporting))。
+キーワードを export せず副作用のみを期待するモジュールも記述できます([Re-exporting](#re-exporting))。
 
 ## Default export
 
@@ -197,3 +197,5 @@ ES Modules はまだ新しく、ツールのサポートは改善途中にあり
 
 また トランスパイルを必要とする CommomJS のコードが多く存在している状況においては、
 default にこだわらず named を選択するという柔軟な思考も必要になるでしょう。
+
+
