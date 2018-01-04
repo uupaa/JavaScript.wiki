@@ -79,16 +79,6 @@ ES Modules をサポートするブラウザは `type="module"` 属性が設定�
 
 `<link rel="modulepreload" href="module.js" onload="onloaded()">` とすると、module.js 読み込み後に onloaded() がコールバックされます。
 
-## Issues
-
-実用上の課題が残っているブラウザも存在します。
-
-- Firefox
-    - Firefox では [`<script type="module" async>` を利用できません](https://bugzilla.mozilla.org/show_bug.cgi?id=1361369)
-- Edge
-    - Edge 16 には[同じモジュールを複数回実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865922/)。この不具合は Edge 17 で解消される見込みです
-    - Edge 16 には[MimeTypeを無視して実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865977/)
-
 # TypeScript support
 
 TypeScript は JavaScript のスーパーセット(上位互換)であり、ES Modules (import / export) をそのまま利用できます。
@@ -136,4 +126,21 @@ require() で読み込まれるスクリプトと import で読み込まれる�
 >>
 >>  このmjs拡張子(マイケルジャクソン拡張子)は、npm に蓄積された資産的な都合から提案されているのですが、
 >>  どちらかと言うと否定的な反応が多く観測されており、どうなるか揺れているようです。
+
+## Issues
+
+実用上の課題が残っているブラウザも存在します。
+
+- Firefox
+    - Firefox では [`<script type="module" async>` を利用できません](https://bugzilla.mozilla.org/show_bug.cgi?id=1361369)
+- Edge
+    - Edge 16 には[同じモジュールを複数回実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865922/)。この不具合は Edge 17 で解消される見込みです
+    - Edge 16 には[MimeTypeを無視して実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865977/)
+
+## flags
+
+- Chrome
+    - chrome://flags/#enable-experimental-web-platform-features ( Chrome 60 - 63 )
+    - chrome://flags/#enable-module-scripts-dynamic-import ( Chrome 63 - )
+    - chrome://flags/#enable-module-scripts-import-meta-url ( Chrome 63 - )
 
