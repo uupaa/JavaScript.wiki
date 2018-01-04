@@ -137,10 +137,9 @@ require() で読み込まれるスクリプトと import で読み込まれる�
     - Edge 16 には[同じモジュールを複数回実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865922/)。この不具合は Edge 17 で解消される見込みです
     - Edge 16 には[MimeTypeを無視して実行するバグがあります](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/11865977/)
 
-## flags
+## Flags
 
 ES Modules に関するフラグの一覧です。
-
 
 - Chrome
     - Enable experimental features
