@@ -1,28 +1,43 @@
-ES Modules は ECMAScript の範囲内で振る舞いを定義しています。
+このエントリでは、ES Modules のランタイム側のサポート状況について説明しています。
 
-モジュールとは何であり、どうやって解釈されるべきか… といった重要な部分は ES Modules で標準化されましたが、
-モジュールの読み込み方などは、例により各実装にまかされています。
+> This entry is will be continually updated.
 
-ブラウザやNode.jsなどのランタイムやトランスパイラなどのツールは、それぞれでバックエンドや状況が異なるといった事情を抱えています。
-ここでは、そのような実装毎の違いについて説明していきます。
+## Current state
 
-以下が、執筆当時(2017/12)の各ランタイムのサポート状況になります。
+以下は、執筆当時(2017/12)の各ランタイムの ES Modules 関連仕様のサポート状況になります。
 
-> TODO: continuous update
-
-| Browser / Runtime  | ES Modules <br> import / export | `import()` | import.meta |
+| Browser / Runtime  | ES Modules <br> `import` / `export` | `import()` | `import.meta` |
 |--------------------|----------------|------------|--------------|
-| Chrome             | 61             | [63](https://www.chromestatus.com/feature/5684934484164608) | [64](https://www.chromestatus.com/feature/5637509807603712) |
+| Chrome             | [61](https://www.chromestatus.com/feature/5365692190687232) | [63](https://www.chromestatus.com/feature/5684934484164608) | [64](https://www.chromestatus.com/feature/5637509807603712) |
 | Chrome for Android | 61             | 63         | 64 |
 | Mac Safari         | 10.1           | 11         |              |
 | Mobile Safari      | 10.3           | 11         |              |
 | Firefox            | 55             | :x: (no signal) |             |
 | Edge               | 16             | :x: (no signal) |             |
-| Node.js            | [9.3 + flag](https://nodejs.org/api/esm.html)<br> (--experimental-modules) | WIP | WIP |
-| Babel              | latest         | [plugin](https://babeljs.io/docs/plugins/syntax-dynamic-import/) |   |
+| Node.js            | [9.3 + flag](https://nodejs.org/api/esm.html) | WIP | WIP |
+| Babel              | :o:            | [plugin](https://babeljs.io/docs/plugins/syntax-dynamic-import/) |   |
 | Rollup             | :o:            | [WIP](https://github.com/rollup/rollup/issues/1325) |   |
-| Webpack            | latest         | :o:        |              |
-| TypeScript         | latest         | 2.4        |              |
+| Webpack            | :o:            | :o:        |              |
+| TypeScript         | :o:            | 2.4        |              |
+
+HTML関連仕様の状況です。
+
+| Browser            | `<script type="module">` | `<script nomodule>` | `<link rel="modulepreload">` |
+|--------------------|---------------|----------|------------------------|
+| Chrome             | 61            | 61       | [64 + flag](https://www.chromestatus.com/feature/5762805915451392)  |
+| Chrome for Android | 61            | 61       | 64 + flag |
+| Mac Safari         | 10.1          | 10.3     |     |
+| Mobile Safari      | 10.3          | 11.0     |     |
+| Firefox            | [55](https://bugzilla.mozilla.org/show_bug.cgi?id=1330900) | 55 |  |
+| Edge               | [16](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/10525830/) | 16 |  |
+
+## Situation of the runtime side
+
+ES Modules は ECMAScript の範囲内で振る舞いを定義しています。
+モジュールとは何であり、どうやって解釈されるべきか… といった重要な部分は ES Modules で標準化されましたが、
+モジュールの読み込み方などは、例により各実装にまかされています。
+
+ブラウザや Node.js などのランタイム, トランスパイラなどのツールは、それぞれでバックエンドや状況が異なるといった事情を抱えています。
 
 ## Browser support
 
@@ -59,15 +74,6 @@ ES Modules をサポートするブラウザは `type="module"` 属性が設定�
 <script nomodule defer src="bundle.js"></script>
 ```
 
-| Browser            | `<script type="module">` | `<script nomodule>` | `<link rel="modulepreload">` |
-|--------------------|---------------|----------|------------------------|
-| Chrome             | [61](https://www.chromestatus.com/feature/5365692190687232) | 61       | [64 + flag](https://www.chromestatus.com/feature/5762805915451392)  |
-| Chrome for Android | 61            | 61       | 64 + flag |
-| Mac Safari         | 10.1          | 10.3     |     |
-| Mobile Safari      | 10.3          | 11.0     |     |
-| Firefox            | 55            | [55](https://bugzilla.mozilla.org/show_bug.cgi?id=1330900) |     |
-| Edge               | 16            | [16 (Fall Creators Update)](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/10525830/) |     |
-
 読み込むモジュールが明らかな場合は、プリロードする仕組みが欲しくなります。
 それが `<link rel="modulepreload" href="module.js">` です。
 
@@ -92,16 +98,14 @@ https://www.typescriptlang.org/docs/handbook/modules.html
 
 # Node.js support
 
-Node.js v9.3.0 から以下の条件付きで ES Modules のサポートが入りました(こちらはまだ覆る可能性があります)。
-
-
-- `node --experimental-modules index.mjs` のようにフラグ付きで起動する必要があります。
-    - Node.js v10.0.0 で `--experimental-modules` が廃止され、ES Modules がデフォルトで利用可能になる予定です。
-- import / export で指定するモジュールの拡張子を `.mjs` にする必要があります。
+Node.js v9.3.0 から以下の条件付きで ES Modules のサポートが入りました。
 
 https://nodejs.org/api/esm.html
 
-Node.js v9.3.0 では `import()` や `import.meta` は利用できません。これらは将来の実装を待つ必要があります。
+- Node.js v9.3.0 の時点では `node --experimental-modules index.mjs` のようにフラグ付きで起動する必要があります。
+    - v10.0.0 で `--experimental-modules` が廃止され、ES Modules がデフォルトで利用可能になる予定です。
+- Node.js の import / export で使用するモジュールの拡張子を `.mjs` にする必要があります。 `.js` は動作しません。
+- Node.js v9.3.0 では `import()` や `import.meta` は利用できません。これらは将来の実装を待つ必要があります。
 
 require() で読み込まれるスクリプトと import で読み込まれるモジュールには以下の相違点があります。
 
@@ -114,6 +118,14 @@ require() で読み込まれるスクリプトと import で読み込まれる�
 `__filename` や `__dirname` が利用できないと困ってしまう状況もあるため、
 環境依存のメタ情報を格納するためのプロパティ [`import.meta`](https://github.com/tc39/proposal-import-meta) 以下に `import.meta.url` を用意するなどの代替案も検討されています。
 
+拡張子 `.mjs` については注意すべきでしょう。
+単に `.js` を `.mjs` にリネームするだけでは既存のツールが利用できなくなります。
+
+- サーバ側に MimeType の設定を追加しないと、ブラウザ側では利用できないファイルになります。 [ES Modules Path rule](ES-Modules-Path-rule) を参照してください。
+- 既存のシンタックスハイライトツールは `.mjs` を JavaScript のコードとして認識しません。
+- `/\.js$/.test(path)` という既存のjsにマッチする正規表現はそのままでは `.mjs` にマッチしません。  
+  `/\.(js|mjs)$/.test(path)` に変更する必要があります。 
+
 > 以下は古い情報です
 >>  Node.js では require 構文が長年利用されてきた関係で、import へのスムーズな移行が難しい状況にあります。
 >>  2018/Q1 頃までになんらかの方向性を提案する予定とありますが、現在有力視されているのは、
@@ -124,11 +136,4 @@ require() で読み込まれるスクリプトと import で読み込まれる�
 >>
 >>  このmjs拡張子(マイケルジャクソン拡張子)は、npm に蓄積された資産的な都合から提案されているのですが、
 >>  どちらかと言うと否定的な反応が多く観測されており、どうなるか揺れているようです。
-
-拡張子 `.mjs` については、以下の注意点があります。
-単に `.js` を `.mjs` にリネームするだけでは今までのツールは利用できません。
-
-- サーバ側に MimeType の設定を追加しないと、ブラウザ側では利用できないファイルになります。 [ES Modules Path rule](ES-Modules-Path-rule) を参照してください。
-- 既存のシンタックスハイライトツールは `.mjs` を JavaScript のコードとして認識しません。
-- `/\.js$/` という正規表現は `.mjs` にマッチしません。無視されてしまいます。
 
