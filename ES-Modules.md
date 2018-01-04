@@ -19,9 +19,6 @@ ES Modules は静的にモジュールを読み込むための仕様です。ESM
 
 ES Modules では `import` でモジュールを読み込みます。また `export` で外部に識別子を公開します。
 
-- [import の仕様](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
-- [export の仕様](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
-
 言葉で説明するよりも、コードを見たほうが理解が早いでしょう。
 この例では mod.js で export し、それを main.js で import しています。
 
