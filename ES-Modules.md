@@ -22,7 +22,7 @@ ES Modules では `import` でモジュールを読み込みます。また `exp
 言葉で説明するよりも、コードを見たほうが理解が早いでしょう。
 この例では mod.js で export し、それを main.js で import しています。
 
-```j 
+```js
 // mod.js
 export const foo = 123;                   // foo を export
 export function bar(x) { return x * x; }  // bar を export
