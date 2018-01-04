@@ -19,107 +19,127 @@
 import には 名前付き( **named import** ) と 名前なし( **default import** ) の二種類が存在します。
 export にも **named export** と **default export** が存在します。
 
-名前を指定せず1つだけキーワードを export するのが "default export" です。復数のキーワードを名前付きで export するのが "named export" です。これらの混在も可能です。
-一つもキーワードを export しないモジュールも記述できます。
+名前を指定せず1つだけキーワードを export するのが **default export** です。  
+復数のキーワードを名前付きで export するのが **named export** です。これらの混在も可能です。
+キーワードを export せず副作用のみを期待するモジュールも記述できます([Re-exporting](#Re-exporting))。
 
 ## Default export
 
+- ** export default ... ** で名前を省略して export できます。
 
-**export default ...** で名前を省略し export する例です。
+    ```js
+    // mod.js
+    export default 123; // 値123 を default export
+    ```
 
+    ```js
+    // main.js
+    import foo from "./mod.js"; // 123 を fooという名前で参照
+    console.log(foo); // -> 123
+    ```
 
-```js
-// mod.js
-export default function foo() { return "foo"; } // 関数fooを default export
-```
+    > `import foo from "./mod.js";` は  
+    > `import { default as foo } from "./mod.js";` でも同じ結果になります。
 
-```js
-// main.js
-import foo from "./mod.js"; // fooという名前で参照
-console.log(foo()); // -> "foo"
-```
+- 値の他に関数やクラスも export できます。
+  `export default` はちょっと特殊な式となっており直感的ではありませんが、なにやら理由があるようです。
 
-関数に限らず、クラス/関数/変数/定数/リテラルなども export できます。
+    ```js
+    export default 1;                             // -> OK
+    export default `current time: ${Date.now()}`; // -> OK
+    export default class {}                       // -> OK
+    export default function() {}                  // -> OK
+    ```
 
-以下は数値を default export する例です。
+- 以下は全てエラーになります。 `export default` は `let`, `const`, `var` と一緒に使えません。
 
-```js
-// mod.js
-export default 1;
-```
-
-```js
-// main.js
-import value from "./mod.js"; // 1 を value という名前で参照
-console.log(value); // -> 1
-```
-
-
-`import foo from...` を `import { default as foo } from ...` と書いても同じ結果になります。
-
-```js
-// main.js
-import { default as foo } from "./mod.js";
-console.log(foo()); // -> "foo"
-```
+    ```js
+    export default let 1;         // -> SyntaxError
+    export default const 1;       // -> SyntaxError
+    export default var 1;         // -> SyntaxError
+    ```
 
 ## Named export
 
-名前付きで export することができます。
+- ` export ... ` で名前を付けて export できます。
 
-```js
-// mod.js
-exports let foo = 1;
-exports function bar() {}
-```
+    ```js
+    // mod.js
+    export let foo = 1;
+    export function bar() {}
+    ```
 
-```
-// main.js
-import { foo, bar } from "./mod.js";
-console.log(foo, bar); // -> 1, function bar
-```
+    ```js
+    // main.js
+    import { foo, bar } from "./mod.js";
+    console.log(foo, bar); // -> 1, function bar
+    ```
 
-`export { keyword, ... }` の形でまとめて export もできます。
+- ` export { member, ... } ` の形で、まとめて export もできます。
 
-```js
-// mod.js
-let foo = 1;
-function bar() {}
+    ```js
+    // mod.js
+    let foo = 1;
+    function bar() {}
 
-export { foo, bar };
-```
+    export { foo, bar };
+    ```
 
 ## Default import
 
-名前を省略して import する事もできます。
+- ` import * as ... from ...` で名前を省略して import できます。
 
-```js
-// mod.js
-export const foo = 123;                   // foo という名前で export
-export function bar(x) { return x * x; }  // bar という名前で export
-export class Buz {}                       // Buz という名前で export
-```
+    ```js
+    // mod.js
+    export const foo = 123;                   // foo という名前で export
+    export function bar(x) { return x * x; }  // bar という名前で export
+    export class Buz {}                       // Buz という名前で export
+    ```
 
-```js
-// main.js
-import * from "./mod.js";  // foo, bar, Buz を import
-console.log(foo); // -> 123
-```
+    ```js
+    // main.js
+    import * as mod from "./mod.js";
+    console.log(mod.foo); // -> 123
+    ```
 
-## Renamed import
+## Named import
 
-**as** キーワードを使い、別名(local name)で import する例です。
+- ` import { member, ... } from ... ` で名前を指定して import できます。
 
-```js
-export class Foo {}
-```
+    ```js
+    // mod.js
+    export const foo = 123;                   // foo という名前で export
+    export function bar(x) { return x * x; }  // bar という名前で export
+    export class Buz {}                       // Buz という名前で export
+    ```
 
-```js
-// main.js
-import { Foo as MyFoo } from "./mod.js";
-new MyFoo();
-```
+    ```js
+    // main.js
+    import { foo, bar, Buz } from "./mod.js";
+    console.log(foo); // -> 123
+    ```
 
+- まとめて import することもできますし、何度かに分けて import することもできます。
+
+    ```js
+    import { foo, bar } from "./mod.js";
+    import { Buz } from "./mod.js";
+    ```
+
+- **as** キーワードを使い、別名(local name)で import できます。名前の衝突を回避できます。
+
+    ```js
+    import { foo, bar, Buz } from "./mod.js";
+    import { Buz as Buz2 } from "./mod.js";   // -> OK
+    ```
+
+- 既に存在する名前で import するとSyntaxErrorになります。
+
+    ```js
+    import { foo, bar, Buz } from "./mod.js";
+    import { foo, bar } from "./mod.js";      // -> Uncaught SyntaxError: Identifier 'foo' has already been declared
+    import { Buz } from "./mod.js";           // -> Uncaught SyntaxError: Identifier 'Buz' has already been declared
+    ```
 
 ## Unexported
 
@@ -136,10 +156,9 @@ console.log("mod3.js called"); // コンソールに文字列を出力する
 import "./mod.js"; // mod.js を import すると画面が赤くなり、コンソールに文字列がでる
 ```
 
-
 ## Re-exporting
 
-mod1.js の機能を、mod2.js が丸ごと export する事ができます。
+mod1.js を mod2.js で丸ごと export できます。
 
 ```js
 // mod1.js
@@ -152,45 +171,11 @@ export function bar() {}
 export * from "./mod1.js";
 ```
 
-名前を変更して export することもできます。
+mod1.js で定義された名前をそのまま export せず、 **as** で名前を変更して export することもできます。
 
 ```js
 // mod2.js
 export { foo as foo2, bar } from "./mod1.js";
-```
-
-## Re-import
-
-まとめて import することもできますし、何度かに分けて import することもできます。
-既に存在する名前で import するとSyntaxErrorになります。
-**as** で名前の衝突の回避が可能です。
-
-```js
-import { foo, bar, Buz } from "./mod.js";
-// ----
-import { foo, bar } from "./mod.js";      // -> Uncaught SyntaxError: Identifier 'foo' has already been declared
-import { Buz } from "./mod.js";           // -> Uncaught SyntaxError: Identifier 'Buz' has already been declared
-// ----
-import { Buz as Buz2 } from "./mod.js";   // -> OK
-```
-
-## export default expression
-
-`export default` は式となっています。直感的ではありませんが、なにやら理由があるようです。
-
-```js
-export default 1;             // -> OK
-export default class {}       // -> OK
-export default function() {}  // -> OK
-```
-
-以下は全てエラーになります。
-`export default` は式を要求するため、宣言を構成する `let`, `const`, `var` と一緒に使えません。
-
-```js
-export default let 1;         // -> SyntaxError
-export default const 1;       // -> SyntaxError
-export default var 1;         // -> SyntaxError
 ```
 
 ## Tips
@@ -200,7 +185,6 @@ export default var 1;         // -> SyntaxError
 - `import name from ...` は  
   `import { default as name } from ...` の shorthand です。
 - `export default` は module の中に一つだけ記述できます。復数あるとエラーになります
-
 
 ## named vs default
 
@@ -212,5 +196,4 @@ export default を使うと、IDEやトランスパイラといった関連ツ�
 ES Modules はまだ新しく、ツールのサポートは改善途中にあります。
 
 また トランスパイルを必要とする CommomJS のコードが多く存在している状況においては、
-default にこだわらず named を選択するという切り替えも必要になるでしょう。
-
+default にこだわらず named を選択するという柔軟な思考も必要になるでしょう。
