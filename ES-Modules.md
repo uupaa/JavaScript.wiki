@@ -69,7 +69,7 @@ ES Modules では、従来の `<script src="...">` を **スクリプト** 、�
 | **defer** attribute | enable    | disable |
 | HTML element        | `<script type="module">` <br> `<script nomodule>` <br> `<link rel="modulepreload">` | `<script>` |
 | `this` value        | undefined | window |
-| path rule           | `/`, `./`, `../` で始まる相対パスまたは URL | 相対パスまたは URL |
+| path rule           | `/`, `./`, `../` で始まる相対パス または URL | 相対パス または URL |
 
 ## Module dynamic import
 
