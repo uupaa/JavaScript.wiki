@@ -198,4 +198,8 @@ ES Modules はまだ新しく、ツールのサポートは改善途中にあり
 また トランスパイルを必要とする CommomJS のコードが多く存在している状況においては、
 default にこだわらず named を選択するという柔軟な思考も必要になるでしょう。
 
+このエントリで紹介した構文以外でも、 default import と named import を組み合わせた書き方などが存在します。
+詳しく知りたい方は、以下のエントリを参照してください。
 
+- [import syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+- [export syntax](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
