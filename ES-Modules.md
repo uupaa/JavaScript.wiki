@@ -7,7 +7,7 @@
 
 このエントリでは、モジュールの仕様について説明します。以下のエントリも合せてご覧ください。
 
-- [ES Modules Syntax](ES-Modules-Syntax) - ES Modules Syntax について
+- [ES Modules Syntax](ES-Modules-Syntax) - import と export の構文について
 - [ES Modules Path rule](ES-Modules-Path-rule) - import 構文で使用可能な path の仕様について
 - [ES Modules Module scope](ES-Modules-Module-scope) - Module scope について
 - [ES Modules Runtime support](ES-Modules-Runtime-support) - ランタイム/ツール側のサポート状況について
