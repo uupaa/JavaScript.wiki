@@ -141,11 +141,20 @@ require() で読み込まれるスクリプトと import で読み込まれる�
 
 ES Modules に関するフラグの一覧です。
 
+
 - Chrome
-    - ES Modules
+    - Enable experimental features
         - chrome://flags/#enable-experimental-web-platform-features
-        - chrome://flags/#enable-module-scripts ( Chrome 60 で追加され 63 で廃止になり disable にできなくなった ) 
-    - Dynamic module import - chrome://flags/#enable-module-scripts-dynamic-import ( Chrome 63 で追加 )
-    - import.meta - chrome://flags/#enable-module-scripts-import-meta-url ( Chrome 63 で追加 )
+    - Enable/Disable `<script type="module">` `<script nomodule>`, `import`, `export`
+        - chrome://flags/#enable-module-scripts
+        - Chrome 60 で追加、 63 で廃止になり disable 不能に
+    - Enable/Disable `import()`
+        - chrome://flags/#enable-module-scripts-dynamic-import
+        - Chrome 63 で追加
+    - Enable/Disable `import.meta.url`
+        - chrome://flags/#enable-module-scripts-import-meta-url
+        - Chrome 63 で追加
 - Node.js
-    - ES Modules - `--experimental-modules` ( v9.3.0 で追加 )
+    - ES Modules
+        - `node --experimental-modules`
+        - v9.3.0 で追加
