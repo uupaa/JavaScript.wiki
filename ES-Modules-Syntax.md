@@ -180,16 +180,16 @@ export { foo as foo2, bar } from "./mod1.js";
 
 ## Tips
 
-- `import name from ...` は default export 用の構文です。  
-  `import { name } from ... が named export 用の構文です。
+- `import name from ...` は default export 用の構文で、    
+  `import { name } from ...` が named export 用の構文です。
 - `import name from ...` は  
   `import { default as name } from ...` の shorthand です。
 - `export default` は module の中に一つだけ記述できます。復数あるとエラーになります
 
 ## named vs default
 
-モジュールが1つのclassのみをexportする場合は `export default` を使います。1つの関数をexportする場合も同様に `export default` を使用します。
-それ以外の場合は、named export を使用します。
+モジュールが1つの class のみを export する場合は `export default` を使います。1つの関数を export する場合も同様に `export default` を使用します。
+それ以外の場合は、 named export を使用します。
 
 export default を使うと、IDEやトランスパイラといった関連ツールが上手く動作しないケースがあります。
 
