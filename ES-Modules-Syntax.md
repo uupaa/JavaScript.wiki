@@ -221,7 +221,8 @@ GoogleMapsProvider.load(apiKey);
 
 ```js
 async function loadPlugin(pluginDir, pluginName) { // @arg PluginNameString - "Foo"
-  const { default: Provider } = await import(`${pliginDir}/${pluginName}Provider.js`);
+                                                   // @ret Promise
+  const { default: Provider } = await import(`${pluginDir}/${pluginName}Provider.js`);
   return Promise.resolve(Provider);
 }
 
