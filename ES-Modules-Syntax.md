@@ -1,65 +1,73 @@
 このエントリでは、ES Modules の Syntax について説明します。
 
-- `import ...` は、コードの末尾に書かれていてもコードの先頭にかかれている物として解釈されます。これは JavaScript における hoisting(巻き上げ) に近い動作です。
-- `export ...` は、ファイルのどこでも記述することができます。ただし最上位ブロックに記述する必要があります。
-- `export let num = 123` を `import { num } from ...` で読み込むと、変数 `num` は読み込み専用になります。
-- `import ...` と `export ...` は最上位ブロックに記述する必要があります。条件文の中や、ブロックスコープの中には記述できません。
+`import ...` と `export ...` は最上位ブロックに記述する必要があります。if文,関数内部、ブロックスコープの中には記述できません。
 
-    ```js
-    if (flag) {
-      import foo from "./foo.js";
-    }
-    function bar() {
-      export let buz = 1; // -> error
-    }
-    ```
+```js
+import { bar } from "./bar.js"; // -> OK
+{
+  export piyo;                  // -> Syntax error (top level block)
+}
+if (flag) {
+  import foo from "./foo.js";   // -> Syntax error (top level block)
+}
+import { buz } from "./buz.js"; // -> OK
+function bar() {
+  export let buz = 1;           // -> Syntax error (top level block)
+}
+export piyo;                    // -> OK
+```
+
+- `import ...` は、コードの途中や末尾に記述されていてもコードの先頭に書かれている物として解釈されます。これは JavaScript における hoisting(巻き上げ) に近い振る舞いです。
+- `export ...` は、最上位ブロックに記述する限り、ファイルのどこにでも記述することができます。
+- `export let num = 123` を `import { num } from ...` で読み込むと、変数 `num` は読み込み専用になります。
 
 ## Named and Default
 
-import には 名前付き( **named import** ) と 名前なし( **default import** ) の二種類が存在します。
+import には 名前付き( **named import** ) と、名前なし( **default import** ) の二種類が存在します。
 export にも **named export** と **default export** が存在します。
 
-名前を指定せず1つだけキーワードを export するのが **default export** です。  
+名前を特に指定せず、1つだけキーワードを export するのが **default export** です。  
 復数のキーワードを名前付きで export するのが **named export** です。これらの混在も可能です。
 キーワードを export せず副作用のみを期待するモジュールも記述できます([Re-exporting](#re-exporting))。
 
 ## Default export
 
-- ** export default ... ** で名前を省略して export できます。
+`export default ...` 構文を使用した export を **default export** と呼びます。
+
+**default export** を import するには `import foo from "..."` や `import { default: foo } from "..."` 構文を使用します。
+
+- `export default ...` で名前を省略したまま export できます。
 
     ```js
-    // mod.js
+    // foo.js
     export default 123; // 値123 を default export
     ```
 
     ```js
     // main.js
-    import foo from "./mod.js"; // 123 を fooという名前で参照
+    import foo from "./foo.js"; // 123 を fooという名前で参照
     console.log(foo); // -> 123
     ```
 
-    > `import foo from "./mod.js";` は  
-    > `import { default as foo } from "./mod.js";` でも同じ結果になります。
+    > `import foo from "./foo.js";` は  
+    > `import { default as foo } from "./foo.js";` でも同じ結果になります。
 
 - 値の他に関数やクラスも export できます。
-  `export default` はちょっと特殊な式となっており直感的ではありませんが、なにやら理由があるようです。
+  `export default` はちょっと特殊な式となっており `let` `const` `var` を併記できません。直感的ではありませんが、なにやら理由があるようです。
 
     ```js
     export default 1;                             // -> OK
     export default `current time: ${Date.now()}`; // -> OK
     export default class {}                       // -> OK
     export default function() {}                  // -> OK
-    ```
-
-- 以下は全てエラーになります。 `export default` は `let`, `const`, `var` と一緒に使えません。
-
-    ```js
-    export default let 1;         // -> SyntaxError
-    export default const 1;       // -> SyntaxError
-    export default var 1;         // -> SyntaxError
+    export default let 1;                         // -> SyntaxError (let)
+    export default const 1;                       // -> SyntaxError (const)
+    export default var 1;                         // -> SyntaxError (var)
     ```
 
 ## Named export
+
+`export ...` 構文を使用し、名前を付けた export を **named export** と呼びます。
 
 - ` export ... ` で名前を付けて export できます。
 
@@ -178,6 +186,50 @@ mod1.js で定義された名前をそのまま export せず、 **as** で名�
 export { foo as foo2, bar } from "./mod1.js";
 ```
 
+## Pluggable module pattern
+
+Named export, Default export と `import()` を活用することで、未知のプラグインを動的に読み込むコードを記述することが可能です。
+
+以下のコードは、`GoogleMapsProvider` を Named export と Default export の両方で記述しており、このように記述することで、 `import ...` による静的な読み込みと `import()` による動的な読み込みの両方から利用可能となります。  
+このような記述の仕方をプラガブルモジュールパターン(またはプラグインパターン)と呼んでいます。
+
+```js
+export class GoogleMapsProvider { // [!] Named export
+  load(apiKey) { // @arg GoogleMapsAPIKey - "AIzaSyBez8zjDlp3oOzy_1cVpkIHwdyH_Yrt..."
+                 // @ret Promise
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.onload = resolve;
+      script.src = `//maps.googleapis.com/maps/api/js?key=${apiKey}&v=3&language=jp`;
+      document.head.appendChild(script);
+    });
+  }
+}
+export default GoogleMapsProvider; // [!] Default export
+```
+
+静的に読み込む場合は以下のようにします。
+
+```js
+import { GoogleMapsProvider } from "./plugin-dir/GoogleMapsProvider.js";
+
+GoogleMapsProvider.load(apiKey);
+```
+
+プラグインとして動的に読み込む場合は、以下のようにします。
+
+```js
+async function loadPlugin(pluginDir, pluginName) { // @arg PluginNameString - "Foo"
+  const { default: Provider } = await import(`${pliginDir}/${pluginName}Provider.js`);
+  return Promise.resolve(Provider);
+}
+
+const pluginDir = `./plugin-dir`;
+loadPlugin(pluginDir, "GoogleMaps").then(Provider => {
+  Provider.load(apiKey);
+});
+```
+
 ## Tips
 
 - `import name from ...` は default export 用の構文で、    
@@ -188,12 +240,15 @@ export { foo as foo2, bar } from "./mod1.js";
 
 ## named vs default
 
-モジュールが1つの class のみを export する場合は `export default` を使います。1つの関数を export する場合も同様に `export default` を使用します。
-それ以外の場合は、 named export を使用します。
+基本的な考え方として、
 
+- モジュールが1つの class のみを export する場合は `export default` を使います。
+- 1つの関数を export する場合も同様に `export default` を使用します。
+- プラグイン機構を組み込む場合は `export ...` と `export default ...` を併用します。
+- 上記以外なら named export を使用します。
+
+ES Modules はまだ新しくツールのサポートは改善途中にあります、
 export default を使うと、IDEやトランスパイラといった関連ツールが上手く動作しないケースがあります。
-
-ES Modules はまだ新しく、ツールのサポートは改善途中にあります。
 
 また トランスパイルを必要とする CommomJS のコードが多く存在している状況においては、
 default にこだわらず named を選択するという柔軟な思考も必要になるでしょう。
