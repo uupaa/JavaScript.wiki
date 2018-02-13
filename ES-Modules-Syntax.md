@@ -57,6 +57,13 @@ export にも **named export** と **default export** が存在します。
   `export default` はちょっと特殊な式となっており `let` `const` `var` を併記できません。直感的ではありませんが、なにやら理由があるようです。
 
     ```js
+    const value = 123;
+    class Foo {}
+    function fn() {}
+    //
+    export default value;                         // -> OK
+    export default Foo;                           // -> OK
+    export default fn;                            // -> OK
     export default 1;                             // -> OK
     export default `current time: ${Date.now()}`; // -> OK
     export default class {}                       // -> OK
