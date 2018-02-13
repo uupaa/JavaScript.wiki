@@ -41,11 +41,11 @@ new Buz();
 import と export は上記以外にも沢山の書き方が可能です。
 詳細は [ES Modules Syntax](ES-Modules-Syntax) を参照してください。
 
-ES Modules では、従来の `<script src="...">` を **スクリプト** 、新しい `import ...` を **モジュール** と呼びます。2つのモードがあるということです。
+ES Modules では、従来の `<script src="...">` 形式のスクリプトの呼び出しを **クラシック** (または単にスクリプト)と呼び、新しい `<script type="module">` や `import ...` 形式の呼び出しを **モジュール** と呼びます。このように2つのモードがあるということです。
 
 モジュールの仕様は以下のようになっています
 
-- モジュールは同じファイルを1度しか読み込みません。スクリプトでは `<script src="script.js">` が複数あると、その都度読み込みが発生します。
+- モジュールは同じファイルを1度しか読み込みません。クラシックでは `<script src="script.js">` が複数あると、その都度読み込みが発生します。
 - モジュールは読み込み時に静的に構文チェックが行われます。実際に動作させる前にエラーが判明します。
 - モジュールは循環する読み込みであっても問題ありません。
 - モジュールは strict mode がデフォルトになります。
@@ -54,16 +54,17 @@ ES Modules では、従来の `<script src="...">` を **スクリプト** 、�
 - `<script type="module">` はデフォルトで **defer** が設定されている状態になります。つまり `<script defer type="module">` と同じ動作になります。
   **defer** の効果により、モジュールの読み込みと実行は HTML をパースし終わった後に非同期で行われます。
 - モジュールでは `this` の値は `undefined` になります。
-- スクリプトからモジュールを呼び出す事はできません。つまり`<script src="main.js">` で読み込んだ main.js から `import ...` はできません。構文エラーになります。
+- クラシックからモジュールを呼び出す事はできません。つまり`<script src="main.js">` で読み込んだ main.js から `import ...` はできません。構文エラーになります。
 - `import` に指定するモジュールのパスは `/`, `./`, `../` で始まる相対パスかURLを指定します。[ES Modules Path rule](ES-Modules-Path-rule) を参照してください。
 
-**モジュール** と **スクリプト** の違いを纏めると、このようになります。
+**モジュール** と **クラシック** の違いを纏めると、このようになります。
 
-|                     | module    | script |
+|                     | module    | classic |
 |---------------------|-----------|--------|
 | file loading        | one time  | every time |
 | Cyclic import       | safety    | warn   |
 | Strict mode         | enable    | disable<br>("use strict" が必要) |
+| [document.currentScript](https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model) | null   | null or `<script>` |
 | CORS                | YES       | NO     |
 | Top level variables | local変数 | global変数 |
 | **defer** attribute | enable    | disable |
