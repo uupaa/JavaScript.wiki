@@ -64,7 +64,7 @@ ES Modules では、従来の `<script src="...">` 形式のスクリプトの�
 | file loading        | one time  | every time |
 | Cyclic import       | safety    | warn   |
 | Strict mode         | enable    | disable<br>("use strict" が必要) |
-| [document.currentScript](https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model) | null   | null or `<script>` |
+| [currentScript](https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model) | null   | null or `<script>` |
 | CORS                | YES       | NO     |
 | Top level variables | local変数 | global変数 |
 | **defer** attribute | enable    | disable |
