@@ -77,6 +77,8 @@ ES Modules では、従来の `<script src="...">` 形式のスクリプトの�
 大規模なシステムやプラガブルなシステムを構築するには、動的にモジュールを読み込むための仕様も必要です。
 このための仕様が **Dynamic module import** です。`import()` とも呼ばれます。
 
+2018/01 時点で `import()` をサポートしているブラウザは Chrome と Safari のみです。 Firefox や Edge で利用する場合は [polyfill](https://github.com/uupaa/dynamic-import-polyfill) を導入する必要があります。
+
 `import ...` は最上位ブロックのみに限定されていましたが `import()` は 任意の場所で利用できます。
 `import()` は、引数で与えられた path を動的に読み込み Promise を返します。path に変数を指定できます。
 
