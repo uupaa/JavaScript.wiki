@@ -12,7 +12,7 @@
 | Chrome for Android | 61             | 63         | 64 |
 | Mac Safari         | 10.1           | 11         |              |
 | Mobile Safari      | 10.3           | 11         |              |
-| Firefox            | 55             | :x: (no signal) |             |
+| Firefox            | [54 + flag](https://developer.mozilla.org/en-US/Firefox/Experimental_features#ECMAScript_2016)             | :x: (no signal) |             |
 | Edge               | 16             | :x: (no signal) |             |
 | Node.js            | [9.3 + flag](https://nodejs.org/api/esm.html) | WIP | WIP |
 | Babel              | :o:            | [plugin](https://babeljs.io/docs/plugins/syntax-dynamic-import/) |   |
