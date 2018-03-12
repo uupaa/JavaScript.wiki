@@ -16,7 +16,7 @@
 | Edge               | 16             | :x: (no signal) |             |
 | Node.js            | [9.3 + flag](https://nodejs.org/api/esm.html) | WIP | WIP |
 | Babel              | :o:            | [plugin](https://babeljs.io/docs/plugins/syntax-dynamic-import/) |   |
-| Rollup             | :o:            | [WIP](https://github.com/rollup/rollup/issues/1325) |   |
+| Rollup             | :o:            | 0.56 + [flag](https://rollupjs.org/guide/en#dynamic-import) |   |
 | Webpack            | :o:            | :o:        |              |
 | TypeScript         | :o:            | 2.4        |              |
 
@@ -157,3 +157,7 @@ ES Modules に関するフラグの一覧です。
     - ES Modules
         - `node --experimental-modules`
         - v9.3.0 で追加
+- Rollup.js
+    - Dynamic import
+        - `rollup --experimentalDynamicImport`
+        - v0.56.0 で追加
