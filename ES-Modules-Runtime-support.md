@@ -4,7 +4,7 @@
 
 ## Current state
 
-以下は、執筆当時(2017/12)の各ランタイムの ES Modules 関連仕様のサポート状況になります。
+以下は、執筆当時(2018/03)の各ランタイムの ES Modules 関連仕様のサポート状況になります。
 
 | Browser / Runtime  | ES Modules <br> `import` / `export` | `import()` | `import.meta` |
 |--------------------|----------------|------------|--------------|
