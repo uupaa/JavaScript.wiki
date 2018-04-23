@@ -6,3 +6,7 @@
   - [Module scope](ES-Modules-Module-scope)
   - [Runtime support](ES-Modules-Runtime-support)
   - [Migration](ES-Modules-Migration)
+
+- [Internet Explorer](IE)
+
+- [Flash](Flash)
