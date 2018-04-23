@@ -1,14 +1,6 @@
 このエントリは、ブラウザやランタイムと Flash Player の関係について記録しています。
 
-- Browser
-    - Chrome
-    - Safari
-    - Firefox
-    - Edge
-- Runtime
-    - IE
-
-各ブラウザとIEに共通する以下の特記事項があります。
+Flash Player は、各ブラウザ(Chrome/Safari/Firefox/Edge)と、ランタイム(IE)から2020年末までに段階的に削除される予定です。
 
 - [Adobe はブラウザベンダーと歩調を取りつつ段階的にブラウザにおける Flash Player のサポートを終了します。また、Flash Player のアップデートの配布を中止します](https://theblog.adobe.com/adobe-flash-update/) (at 2017/07)。
 - Chrome/Safari/Firefox/Edge は 2020末までに段階的に Flash のサポートを終了します。
