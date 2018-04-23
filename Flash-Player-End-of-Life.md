@@ -1,6 +1,5 @@
 このエントリは、ブラウザとランタイムにおける Flash Player のサポート終了(EOL)について説明しています。
 
-# Flash Player End of Life
 
 Flash Player は、各ブラウザ(Chrome/Safari/Firefox/Edge)と、ランタイム(IE)から2020年末までに段階的に削除される予定です。
 
