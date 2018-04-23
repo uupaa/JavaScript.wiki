@@ -9,5 +9,5 @@
 
 - [Internet Explorer](IE)
 
-- [Flash](Flash)
-  - [EOL in Browser](Flash Player End of Life in Browser)
+- Flash
+  - [EOL in Browser](Flash-Player-End-of-Life-in-Browser)
