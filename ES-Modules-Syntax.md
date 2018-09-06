@@ -6,14 +6,14 @@ if文や関数の内部、ブロックスコープの中には記述できま�
 ```js
 import { bar } from "./bar.js"; // -> OK
 {
-  export piyo;                  // -> Syntax error (top level block)
+  export piyo;                  // -> Syntax error (is not top level block)
 }
 if (flag) {
-  import foo from "./foo.js";   // -> Syntax error (top level block)
+  import foo from "./foo.js";   // -> Syntax error (is not top level block)
 }
 import { buz } from "./buz.js"; // -> OK
 function bar() {
-  export let buz = 1;           // -> Syntax error (top level block)
+  export let buz = 1;           // -> Syntax error (is not top level block)
 }
 export piyo;                    // -> OK
 ```
@@ -25,10 +25,17 @@ export piyo;                    // -> OK
 ## Named and Default
 
 import には 名前付き( **named import** ) と、名前なし( **default import** ) の二種類が存在します。
-export にも **named export** と **default export** が存在します。
 
+- `import { member, ... } from path` (named import)
+- `import * from path` (default import)
+
+export にも **named export** と **default export** が存在します。  
 名前を特に指定せず、1つだけキーワードを export するのが **default export** です。  
 復数のキーワードを名前付きで export するのが **named export** です。これらの混在も可能です。
+
+- `export ...` (named export)
+- `export default ...` (default export)
+
 キーワードを export せず副作用のみを期待するモジュールも記述できます([Re-exporting](#re-exporting))。
 
 ## Default export
