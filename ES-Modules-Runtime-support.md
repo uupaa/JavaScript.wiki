@@ -90,12 +90,15 @@ https://www.typescriptlang.org/docs/handbook/modules.html
 
 Node.js v9.3.0 から以下の条件付きで ES Modules のサポートが入りました。
 
+
 https://nodejs.org/api/esm.html
 
 - Node.js v9.3.0 の時点では `node --experimental-modules index.mjs` のようにフラグ付きで起動する必要があります。
     - v10.0.0 で `--experimental-modules` が廃止され、ES Modules がデフォルトで利用可能になる予定です。
 - Node.js の import / export で使用するモジュールの拡張子を `.mjs` にする必要があります。 `.js` は動作しません。
 - Node.js v9.3.0 では `import()` や `import.meta` は利用できません。これらは将来の実装を待つ必要があります。
+- 2020年ごろに `--experimental-modules` フラグを就けなくても動作するようになるとの情報もあります
+  - http://2ality.com/2018/12/nodejs-esm-phases.html
 
 require() で読み込まれるスクリプトと import で読み込まれるモジュールには以下の相違点があります。
 
