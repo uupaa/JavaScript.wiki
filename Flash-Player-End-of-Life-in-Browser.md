@@ -23,6 +23,7 @@ Flash Player は、各ブラウザ(Chrome/Safari/Firefox/Edge)と、ランタイ
 
 Chrome における Flash の実行で問題が発生した場合は、[Flash の音声動画を使用する、問題を解決する](https://support.google.com/chrome/answer/6258784?co=GENIE.Platform%3DDesktop&hl=ja) を参照してください。
 
+最新の情報は [Flash Roadmap](https://www.chromium.org/flash-roadmap#TOC-Flash-Disabled-by-Default-Target:-Chrome-76---July-2019-) を参照してください。
 
 # in Safari
 
