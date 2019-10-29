@@ -19,11 +19,11 @@ Flash Player は、各ブラウザ(Chrome/Safari/Firefox/Edge)と、ランタイ
 - 2012: モバイル版 Flash Player の開発終了に伴い、Chrome for Android で Flash Player が利用不能になります
 - 2018: Flash の実行は無効化されます。ブラウザ再起動毎に明示的に実行を許可する必要があります (Chrome 66以降)
 - 2019: Flash の実行は無効化されます。手動で有効にすることも可能ですが、ブラウザ再起動毎に明示的に実行を許可する必要があります (Chrome 76以降)
-- 2020末: Flash Player を Chrome から完全に削除します (Chrome 87以降)
+- 2020末: Flash Player をブラウザから完全に削除します (Chrome 87以降)
 
 Chrome における Flash の実行で問題が発生した場合は、[Flash の音声動画を使用する、問題を解決する](https://support.google.com/chrome/answer/6258784?co=GENIE.Platform%3DDesktop&hl=ja) を参照してください。
 
-最新の情報は [Flash Roadmap](https://www.chromium.org/flash-roadmap#TOC-Flash-Disabled-by-Default-Target:-Chrome-76---July-2019-) を参照してください。
+最新の情報は [Flash Roadmap in Chrome](https://www.chromium.org/flash-roadmap#TOC-Flash-Disabled-by-Default-Target:-Chrome-76---July-2019-) を参照してください。
 
 # in Safari
 
@@ -44,26 +44,34 @@ Chrome における Flash の実行で問題が発生した場合は、[Flash �
 - 2017: Flash の実行は無効化されます。Firefox Android ではプラグインの実行が無効化されます。
 - 2018: Flash の実行は無効化され、さらに毎回実行を許可する必要があります。
 - 2019: Flash を使用するサイトで警告を表示します。また Flash Player のプラグインが無効化されます。有効にすることも可能です。
-- 2020末: Flash Player のプラグインが廃止されます。
-- 2021以降: Firefox ESR では引き続き Flash Player を利用可能ですが、Adobe が Flash Player のサポートを終了すると Firefox でのプラグインの読み込みがブロックされるようになります。
+- 2020初頭: Flash を Firefox のコンシューマ版から完全に削除します。ESR版では2020年末までサポートを継続します。
+- 2021: Adobe が Flash Player のセキュリティアップデートを終了すると Flash Player の読み込みをブロックします。
+
+最新の情報は [Flash Roadmap in Firefox](https://developer.mozilla.org/ja/docs/Plugins/Roadmap) を参照してください。
 
 # in Edge
 
 [Internet Explorer および Microsoft Edge での Flash の今後の対応予定について](https://blogs.technet.microsoft.com/jpieblog/2018/03/23/flash-roadmap/)
 
+[Update on removing Flash from Microsoft Edge and Internet Explorer at 2019/08/30](https://blogs.windows.com/msedgedev/2019/08/30/update-removing-flash-microsoft-edge-internet-explorer/)
+
 以下は Edge における Flash Player サポート終了までの各ステップです。
 
 - 2018: Flash の実行は無効化されます。手動で有効にすることも可能です。
 - 2019: Flash の実行は無効化されます。手動で有効にすることも可能ですが、都度実行してよいか確認をします。
-- 2020末: Flash Player を Edge で実行不能にします
+- ~~2020末: Flash Player を Edge で実行不能にします~~
+- 2020末: Flash Player をブラウザから完全に削除します (次の Edge の中身は Chromium になっているため Chromium のスケジュールに合わせます)
 
 # in IE
 
 [Internet Explorer および Microsoft Edge での Flash の今後の対応予定について](https://blogs.technet.microsoft.com/jpieblog/2018/03/23/flash-roadmap/)
 
+[Update on removing Flash from Microsoft Edge and Internet Explorer at 2019/08/30](https://blogs.windows.com/msedgedev/2019/08/30/update-removing-flash-microsoft-edge-internet-explorer/)
+
 以下は IE における Flash Player サポート終了までの各ステップです。
 
 - 2018: Flash の実行は引き続き有効です。
 - 2019: Flash の実行は無効化されます。手動で有効にすることも可能ですが、都度実行してよいか確認をします。
-- 2020末: Flash Player を IE で実行不能にします。
-- 2021以降: OSのサポートが終了している古い Windows の IE に限り Flash が再生可能なケースがありえます。
+- ~~2020末: Flash Player を IE で実行不能にします。~~
+- ~~2021以降: OSのサポートが終了している古い Windows の IE に限り Flash が再生可能なケースがありえます。~~
+- 2020末: Flash Player をブラウザから完全に削除します。
